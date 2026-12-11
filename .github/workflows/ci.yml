@@ -95,7 +95,7 @@ jobs:
       # Fails when .github/workflows/actions.lock is out of sync with the
       # workflows, or a locked pin no longer verifies upstream. After adding
       # a workflow or changing a `uses:` line, rerun `gh actions-lock`.
-      - run: gh extension install github/gh-actions-lock --pin v0.4.1
+      - run: gh extension install github/gh-actions-lock --pin v0.5.1
       - run: gh actions-lock --verify
 
   zizmor:
@@ -107,9 +107,9 @@ jobs:
         with:
           persist-credentials: false
       # 1.32.0 is the first release that reads the lockfile.
-      - uses: zizmorcore/zizmor-action@v0.8.1
+      - uses: zizmorcore/zizmor-action@v0.9.2
         with:
-          version: v1.32.0
+          version: v1.33.1
           advanced-security: false
 
   release:
@@ -150,11 +150,11 @@ jobs:
           printf '%s\n' "$RPM_GPG_PRIVATE_KEY" > "$RUNNER_TEMP/rpm-signing-private.asc"
       # goreleaser's nix publisher shells out to nix-hash, which the runner
       # image does not ship.
-      - uses: cachix/install-nix-action@v32.0.0
+      - uses: cachix/install-nix-action@v32.1.0
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v7.3.0
         with:
-          version: v2.20.3
+          version: v2.20.4
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -292,9 +292,9 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/mcp-publisher_linux_amd64.tar.gz"
           curl --fail --location --retry 3 \
-            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.10/mcp-publisher_linux_amd64.tar.gz \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz \
             --output "$archive"
-          echo "32d287ed6fb7dc04eddd2621097784c06a355b2348b35ccc630a1643aa75ff4a  $archive" \
+          echo "ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  $archive" \
             | sha256sum --check -
           tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
       - id: registry_version
