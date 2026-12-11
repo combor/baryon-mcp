@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
-# golang:1.27.4-trixie, keep in step with the toolchain in go.mod.
+# golang:1.27.5-trixie, keep in step with the toolchain in go.mod.
 # Compilation runs on the build machine's own platform and cross-compiles with
 # GOARCH, so building the arm64 image needs no emulation.
-FROM --platform=$BUILDPLATFORM golang@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee AS build
+FROM --platform=$BUILDPLATFORM golang@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS build
 
 WORKDIR /src
 
