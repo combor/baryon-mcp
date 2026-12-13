@@ -154,7 +154,7 @@ jobs:
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v7.3.0
         with:
-          version: v2.20.4
+          version: v2.20.6
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -292,9 +292,9 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/mcp-publisher_linux_amd64.tar.gz"
           curl --fail --location --retry 3 \
-            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.28/mcp-publisher_linux_amd64.tar.gz \
             --output "$archive"
-          echo "ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  $archive" \
+          echo "8ba42ca239ce11eea875c006dd258e7992ee0bbac2ebc8adcb3a5aeeb9493943  $archive" \
             | sha256sum --check -
           tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
       - id: registry_version
