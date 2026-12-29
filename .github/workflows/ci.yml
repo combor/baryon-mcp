@@ -150,11 +150,11 @@ jobs:
           printf '%s\n' "$RPM_GPG_PRIVATE_KEY" > "$RUNNER_TEMP/rpm-signing-private.asc"
       # goreleaser's nix publisher shells out to nix-hash, which the runner
       # image does not ship.
-      - uses: cachix/install-nix-action@v32.1.0
+      - uses: cachix/install-nix-action@v32.1.1
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v7.3.0
         with:
-          version: v2.20.6
+          version: v2.20.7
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -292,9 +292,9 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/mcp-publisher_linux_amd64.tar.gz"
           curl --fail --location --retry 3 \
-            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.28/mcp-publisher_linux_amd64.tar.gz \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.53/mcp-publisher_linux_amd64.tar.gz \
             --output "$archive"
-          echo "8ba42ca239ce11eea875c006dd258e7992ee0bbac2ebc8adcb3a5aeeb9493943  $archive" \
+          echo "b9517fc6841361743e14153002a62c0ffc1ec69e51579427cfcd7715bfa7edfa  $archive" \
             | sha256sum --check -
           tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
       - id: registry_version

@@ -6,8 +6,8 @@ require (
 	github.com/emersion/go-imap/v2 v2.0.0-beta.10
 	github.com/emersion/go-message v0.18.2
 	github.com/modelcontextprotocol/go-sdk v1.9.1
-	github.com/urfave/cli/v3 v3.15.1
-	github.com/zalando/go-keyring v0.2.8
+	github.com/urfave/cli/v3 v3.17.1
+	github.com/zalando/go-keyring v0.2.9
 	golang.org/x/term v0.49.0
 )
 
